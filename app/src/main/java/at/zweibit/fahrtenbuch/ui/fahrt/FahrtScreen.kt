@@ -146,6 +146,7 @@ fun FahrtScreen(vm: HauptViewModel, zuordnen: (Long) -> Unit, planen: () -> Unit
     val offene by vm.offene.collectAsStateWithLifecycle()
     val monat by vm.dieserMonat.collectAsStateWithLifecycle()
     val einstellungen by vm.einstellungen.collectAsStateWithLifecycle()
+    val beschaedigt by vm.einstellungenBeschaedigt.collectAsStateWithLifecycle()
     val live by LiveStatus.zustand.collectAsStateWithLifecycle()
     val update by Updater.status.collectAsStateWithLifecycle()
     val orte by vm.orte.collectAsStateWithLifecycle()
@@ -193,6 +194,20 @@ fun FahrtScreen(vm: HauptViewModel, zuordnen: (Long) -> Unit, planen: () -> Unit
         verticalArrangement = Arrangement.spacedBy(16.dp),
     ) {
         Text("Fahrtenbuch", style = MaterialTheme.typography.headlineMedium, fontWeight = FontWeight.SemiBold)
+
+        if (beschaedigt) {
+            Card(colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.errorContainer)) {
+                Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    Text("Einstellungen waren beschädigt", style = MaterialTheme.typography.titleMedium)
+                    Text(
+                        "Vermutlich ist das Handy unerwartet ausgegangen. Bitte unter „Einstellungen“ prüfen: Online-Sicherung, " +
+                            "PIN für Privatfahrten, Orte, Fahrzeug und automatischer Start. Solange die Online-Sicherung nicht " +
+                            "verbunden ist, bleiben neue Fahrten nur auf diesem Handy.",
+                    )
+                    OutlinedButton(onClick = vm::beschaedigtGelesen) { Text("Verstanden") }
+                }
+            }
+        }
 
         val f = laufend
         if (f != null) {

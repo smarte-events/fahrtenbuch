@@ -43,6 +43,13 @@ class HauptViewModel(application: Application) : AndroidViewModel(application) {
     val einstellungen: StateFlow<EinstellungenWerte> = app.einstellungen.werte.halten(EinstellungenWerte())
     val orte: StateFlow<List<Ort>> = app.einstellungen.orte.halten(emptyList())
 
+    /** Einstellungen waren beschädigt und mussten (teilweise) neu angelegt werden. */
+    val einstellungenBeschaedigt: StateFlow<Boolean> = app.einstellungen.beschaedigt.halten(false)
+
+    fun beschaedigtGelesen() {
+        viewModelScope.launch { app.einstellungen.beschaedigtGelesen() }
+    }
+
     /** Vor dem Start gewählter Ort als Startadresse; null = aktueller Standort per GPS. */
     val startOrt = MutableStateFlow<Ort?>(null)
 

@@ -2,6 +2,13 @@
 
 Alle Änderungen am Fahrtenbuch (Android-App und Server). Versionen nach SemVer; App und Server tragen dieselbe Nummer.
 
+## [0.8.2] – 2026-12-26
+
+### Behoben
+- Android-App: Ließ sich nicht mehr öffnen, wenn die Datei mit den Einstellungen beschädigt war (z. B. nach leerem
+  Akku oder erzwungenem Neustart). Die App startet jetzt trotzdem, übernimmt die noch lesbaren Einstellungen und
+  weist darauf hin, was zu prüfen ist. Fahrten sind davon nicht betroffen. Server und Web-App sind unverändert.
+
 ## [0.8.1] – 2026-11-09
 
 ### Geändert
