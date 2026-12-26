@@ -1,20 +1,20 @@
 package at.zweibit.fahrtenbuch.data
 
 import android.content.Context
+import androidx.datastore.core.DataStore
 import androidx.datastore.preferences.core.Preferences
 import androidx.datastore.preferences.core.booleanPreferencesKey
 import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.core.intPreferencesKey
 import androidx.datastore.preferences.core.longPreferencesKey
 import androidx.datastore.preferences.core.stringPreferencesKey
-import androidx.datastore.preferences.preferencesDataStore
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
 import org.json.JSONArray
 import org.json.JSONObject
 
-private val Context.dataStore by preferencesDataStore(name = "einstellungen")
+private val Context.dataStore: DataStore<Preferences> get() = EinstellungenSpeicher.holen(this)
 
 data class EinstellungenWerte(
     /** Minuten ohne Bewegung, nach denen eine Fahrt automatisch beendet wird. 0 = aus. */
@@ -102,6 +102,13 @@ class Einstellungen(private val context: Context) {
         val PRIVAT_OFFENE_HUELLE = stringPreferencesKey("privat_offene_huelle")
         val AUTO_START = booleanPreferencesKey("auto_start")
         val AUTO_START_GERAETE = stringPreferencesKey("auto_start_geraete")
+    }
+
+    /** Die Datei war beschädigt und wurde neu angelegt – der Nutzer soll seine Einstellungen prüfen. */
+    val beschaedigt: Flow<Boolean> = context.dataStore.data.map { it[EinstellungenSpeicher.BESCHAEDIGT] ?: false }
+
+    suspend fun beschaedigtGelesen() {
+        context.dataStore.edit { it.remove(EinstellungenSpeicher.BESCHAEDIGT) }
     }
 
     /** Automatischer Start per Bluetooth – getrennt gespeichert, damit „Speichern“ anderer Einstellungen ihn nie überschreibt. */
